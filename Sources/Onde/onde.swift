@@ -2987,6 +2987,14 @@ public func deterministicSamplingConfig() -> SamplingConfig  {
 })
 }
 /**
+ * Write the Pulse queue to disk, without using the network.
+ */
+public func flushPulse()  {try! rustCall() {
+    uniffi_onde_fn_func_flush_pulse($0
+    )
+}
+}
+/**
  * Return conservative sampling parameters for mobile devices.
  */
 public func mobileSamplingConfig() -> SamplingConfig  {
@@ -3108,6 +3116,35 @@ public func qwen38bConfig() -> GgufModelConfig  {
 })
 }
 /**
+ * Keep the Pulse queue in `path`, a directory private to this app.
+ */
+public func setPulseDataDir(path: String)  {try! rustCall() {
+    uniffi_onde_fn_func_set_pulse_data_dir(
+        FfiConverterString.lower(path),$0
+    )
+}
+}
+/**
+ * File reports under the app that owns this publishable key (`onde_pk_…`).
+ * Anything else is ignored; never pass an inference API key.
+ */
+public func setPulseKey(key: String?)  {try! rustCall() {
+    uniffi_onde_fn_func_set_pulse_key(
+        FfiConverterOptionString.lower(key),$0
+    )
+}
+}
+/**
+ * Turn Pulse on or off from now on; off deletes what is queued. The choice is
+ * not saved, so call this with `false` on every start, before anything else.
+ */
+public func setPulseSending(sending: Bool)  {try! rustCall() {
+    uniffi_onde_fn_func_set_pulse_sending(
+        FfiConverterBool.lower(sending),$0
+    )
+}
+}
+/**
  * Stream a chat message through the engine, delivering token chunks to
  * the `listener` callback.
  *
@@ -3221,6 +3258,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_onde_checksum_func_deterministic_sampling_config() != 3003) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_onde_checksum_func_flush_pulse() != 10733) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_onde_checksum_func_mobile_sampling_config() != 46137) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -3258,6 +3298,15 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_onde_checksum_func_qwen3_8b_config() != 16355) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_onde_checksum_func_set_pulse_data_dir() != 24012) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_onde_checksum_func_set_pulse_key() != 11167) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_onde_checksum_func_set_pulse_sending() != 38612) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_onde_checksum_func_stream_chat_message() != 5168) {
