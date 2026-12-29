@@ -181,4 +181,4 @@ Onde is dual-licensed under **MIT** and **Apache 2.0**. You can use either one.
 
 ## Copyright
 
-© 2026 Seto Elkahfi ([Onde Inference](https://ondeinference.com)). Distributed by [Splitfire AB](https://5mb.app).
+© 2026 Seto Elkahfi ([Onde Inference](https://ondeinference.com)). Distributed by [Splitfire AB](https://splitfire.se).
