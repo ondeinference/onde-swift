@@ -24,9 +24,9 @@ let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 let localFrameworkPath = "OndeFramework.xcframework"
 let localFrameworkAbsolutePath = packageRoot.appendingPathComponent(localFrameworkPath).path
 let releaseFrameworkURL =
-    "https://github.com/ondeinference/onde/releases/download/1.9.0/OndeFramework.xcframework.zip"
+    "https://github.com/ondeinference/onde/releases/download/1.10.0/OndeFramework.xcframework.zip"
 let releaseFrameworkChecksum =
-    "be90d205543eaaa6630f11d1ab7195bdaf2839a0b9ae8a2253e7fc7c0255ce43"
+    "9dd3a5f68e6326ae60cb000e39a0d1ac3c17543bc70a20bae9974bf613d3e32a"
 
 let ondeFrameworkTarget: Target
 if FileManager.default.fileExists(atPath: localFrameworkAbsolutePath) {
